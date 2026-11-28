@@ -1,0 +1,43 @@
+# Conventional Commits, checked by committed (the commit-msg hook and commits.yml).
+# release-please reads them: `fix:` is a patch release, `feat:` a minor one, and before
+# 1.0 a breaking change (`!`) a minor one too.
+style = "conventional"
+allowed_types = [
+  "build",
+  "chore",
+  "ci",
+  "docs",
+  "feat",
+  "fix",
+  "perf",
+  "refactor",
+  "revert",
+  "style",
+  "test",
+  "deprecate",
+]
+# A scope is optional; when there is one it names a module, or `deps` (Dependabot) or
+# `main` (release-please's `chore(main): release X.Y.Z`).
+allowed_scopes = [
+  "ci",
+  "client",
+  "deps",
+  "docs",
+  "files",
+  "main",
+  "matching",
+  "meta",
+  "pipeline",
+  "resolver",
+  "schema",
+  "tests",
+  "values",
+]
+subject_length = 100
+line_length = 0
+subject_capitalized = false
+subject_not_punctuated = true
+imperative_subject = false
+no_wip = true
+no_fixup = true
+merge_commit = false

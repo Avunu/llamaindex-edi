@@ -1,0 +1,29 @@
+name: Commits
+
+# release-please derives the next version and CHANGELOG.md from commit messages, so every
+# commit in a pull request must follow Conventional Commits (committed.toml). The pull
+# request title is checked too, because a squash merge uses it as the commit message.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Commit messages
+        uses: crate-ci/committed@v1.1.12
+        with:
+          commits: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+      - name: Pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | ./committed --commit-file -

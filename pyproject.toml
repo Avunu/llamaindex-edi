@@ -1,0 +1,47 @@
+# The framework-free core of Avunu's LlamaCloud document import (DESIGN.md). The Frappe app
+# Avunu/llamaindex_integration and the Odoo addon llamaindex_document_import in Avunu/edi-addons
+# depend on it.
+[build-system]
+requires = ["flit_core>=3.4,<5"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "llamaindex-edi"
+# x-release-please-start-version
+version = "0.0.0"
+# x-release-please-end
+description = "Classify, extract and match business documents with LlamaCloud, for any ERP framework"
+readme = "README.md"
+# Odoo 18 runs on Python 3.10 and later; Frappe 16 on 3.14.
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Avunu LLC" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Odoo",
+    "Topic :: Office/Business",
+]
+dependencies = ["llama-cloud>=2.20,<3", "rapidfuzz>=3.14.3,<4"]
+
+[project.urls]
+Repository = "https://github.com/Avunu/llamaindex-edi"
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.flit.module]
+name = "llamaindex_edi"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+# Python 3.10 is the floor (requires-python), so nothing newer may be used: no PEP 695 syntax,
+# ExceptionGroup or tomllib.
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
