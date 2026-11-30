@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Avunu/llamaindex-edi/compare/v0.1.0...v0.1.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* build with setuptools, which the apps' Nix builds provide ([c830002](https://github.com/Avunu/llamaindex-edi/commit/c830002ff89a8ed3917e19591af1ac744302c1ec))
+
 ## 0.1.0 (2026-11-30)
 
 
