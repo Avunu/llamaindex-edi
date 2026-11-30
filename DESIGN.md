@@ -62,20 +62,25 @@ own translated message; the English text is for logs. The client raises `LlamaTr
 
 1. **Pure core** (0.1). The client, the schema builder over `Backend.get_meta`, and the pure helpers. Both apps
    import them instead of their own copies.
-2. **Entity resolver.** The matching order, the notes for review and auto-create move here. The backend gains the
-   record lookups both apps already have under other names:
+2. **Entity resolver** (0.2). `resolver.resolve_entities` and `resolver.match_keys`: the matching order (exact
+   name, exact title, identifier fields, the doctype's own lookup, the sender's company, fuzzy title, auto-create),
+   the notes for review, and the keys the schema requests for matching. `resolver.ResolverBackend` extends `Backend`
+   with the record lookups each app already had under other names:
 
    | Operation | Frappe | Odoo |
    |---|---|---|
-   | ids whose title equals a value, ignoring case | `frappe.qb`, `Lower(title) == value` | `search` with `=ilike` |
-   | ids whose identifier field equals a value | `get_all` | `search` |
-   | ids the target's own lookup finds | none yet (a `hooks.py` entry) | `_llamaindex_find()` |
-   | ids of the sender's company | Contact Email, Dynamic Link | `res.partner`, `child_of` |
-   | active count, and titles for fuzzy matching | `frappe.db.count`, `get_all` | `search_count`, `search_read` |
-   | create a linked record in a savepoint | `insert` | `create` |
-   | a record's label for a note | the name | display name and id |
+   | `name_ids`: ids whose name is the value | `get_all` on `name` | none: an id is not text |
+   | `title_ids`: ids whose title equals the value, ignoring case | `frappe.qb`, `Lower(title) == value` | `search` with `=ilike` |
+   | `field_ids`: ids whose identifier field equals the value | `get_all` | `search` |
+   | `lookup_ids`: ids the doctype's own lookup finds | none | `_llamaindex_find()` |
+   | `sender_ids`: ids of the sender's company | Contact Email, Dynamic Link | `res.partner`, `child_of` |
+   | `count` and `title_choices`, for fuzzy matching | `frappe.db.count`, `get_all` | `search_count`, `search_read` |
+   | `create`: a linked record | `insert`; `RecordWritten` when it failed after the write | `create` in a savepoint |
+   | `label`: a record in a note | the doctype and name | the model, display name and id |
 
-   A match rule's "active" filter stays opaque: Frappe filters or an Odoo domain, passed back to the backend.
+   A rule's extra filter (`rule_filter`, an Odoo domain) and the active filter (`active_filter`, Frappe's
+   `disabled` check) stay opaque: the backend makes them and gets them back. A few phrases are the backend's too:
+   `sender_match`, `doctype_noun`, and `create_fills_title` for a framework whose title is not always required.
 3. **Pipeline.** The stage machine (classify, extract, resolve, create, confirm), the reuse of a stored LlamaCloud
    job, the failure and retry rules, and the stale sweep. The backend gains the document store (read, checkpoint and
    commit, status), the locks, the queue, the settings and the draft insert. This is the largest part, and the one
