@@ -7,9 +7,9 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "llamaindex-edi"
-# x-release-please-start-version
-version = "0.0.0"
-# x-release-please-end
+# flit reads the version from __version__ in src/llamaindex_edi/__init__.py, which release-please
+# bumps. A dynamic version keeps it out of uv.lock, so a release pull request does not stale the lock.
+dynamic = ["version"]
 description = "Classify, extract and match business documents with LlamaCloud, for any ERP framework"
 readme = "README.md"
 # Odoo 18 runs on Python 3.10 and later; Frappe 16 on 3.14.
