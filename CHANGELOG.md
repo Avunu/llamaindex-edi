@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/Avunu/llamaindex-edi/compare/v0.1.1...v0.2.0) (2026-11-30)
+
+
+### Features
+
+* **resolver:** resolve Link values to records through a ResolverBackend ([b90f21c](https://github.com/Avunu/llamaindex-edi/commit/b90f21c27ff6d29900c3d0eb06ebc98623fe0ac6))
+
 ## [0.1.1](https://github.com/Avunu/llamaindex-edi/compare/v0.1.0...v0.1.1) (2026-11-30)
 
 
