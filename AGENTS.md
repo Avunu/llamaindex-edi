@@ -11,8 +11,9 @@ CI runs the same checks you can run here. Run them while you work, not after CI 
    Allowed types and scopes are in `committed.toml`; a scope names a module. Never skip the
    commit hook with `--no-verify`.
 4. **Do not change versions or the changelog by hand.** release-please owns
-   `.release-please-manifest.json`, `CHANGELOG.md` and the version in `pyproject.toml` and
-   `src/llamaindex_edi/__init__.py`.
+   `.release-please-manifest.json`, `CHANGELOG.md` and `__version__` in
+   `src/llamaindex_edi/__init__.py`, the only place the version is written (`pyproject.toml`
+   declares it dynamic, so `uv.lock` does not record it).
 5. **Keep it framework-free.** Nothing here imports Frappe or Odoo (`tests/test_package.py`).
    Read [DESIGN.md](DESIGN.md) before moving code here from an app.
 6. **After changing a workflow**, run `gh actions-lock` to update `.github/workflows/actions.lock`.
