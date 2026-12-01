@@ -7,9 +7,12 @@ identifier fields, the linked doctype's own lookup, the sender's company, a fuzz
 auto-create. The rule for each linked doctype is its entity match row in the settings. A linked doctype with no row
 gets the exact matches and its own lookup only. Nothing here names a particular doctype or framework.
 
-A value accepted by anything other than an exact name or title match gets a note and sets needs_review, so a person
-confirms it before the draft is used. A value that matches nothing is left blank and flagged. resolve_entities runs
-inside the savepoint the app opens; the backend decides how a created record is protected.
+An exact match is trusted: by name, by title, by an identifier field, or the one record the linked doctype's own
+lookup finds. An identifier or lookup match gets a note, without review. A value accepted any other way (the
+sender's company, a fuzzy match, auto-create, or identifiers that disagree with the name) gets a note and sets
+needs_review, so a person confirms it before the draft is used. A value that matches nothing is left blank and
+flagged. resolve_entities runs inside the savepoint the app opens; the backend decides how a created record is
+protected.
 """
 
 from collections import ChainMap
@@ -364,7 +367,8 @@ def _match_link(
         _check_identifiers_agree(backend, doctype, titled[0], rule, source, active, res, where, how="by title")
         return titled[0]
 
-    # Step 3: identifier fields, each compared exactly. Records that differ across identifiers are ambiguous.
+    # Step 3: identifier fields, each compared exactly. Records that differ across identifiers are ambiguous. A match
+    # that every identifier agrees on is trusted: it is noted, not flagged, so a clean draft can still be confirmed.
     hits = _identifier_hits(backend, doctype, rule, source, active)
     for fieldname, ident_value, ids in hits:
         if len(ids) > 1:
@@ -376,16 +380,16 @@ def _match_link(
         return None
     if matched:
         fieldname, record_id = matched[0]
-        _flag(res, f"{where}: {backend.label(doctype, record_id)} matched by {fieldname}. Check it.")
+        res.notes.append(f"{where}: {backend.label(doctype, record_id)} matched by {fieldname}.")
         return record_id
 
-    # Step 4: the linked doctype's own lookup, such as a vendor's product code.
+    # Step 4: the linked doctype's own lookup, such as a vendor's product code. A single exact match is trusted too.
     found = backend.lookup_ids(doctype, value, source, active)
     if len(found) > 1:
         _ambiguous(res, where, doctype, f"'{value}' in the {doctype} lookup")
         return None
     if found:
-        _flag(res, f"{where}: {backend.label(doctype, found[0])} found by the {doctype} lookup. Check it.")
+        res.notes.append(f"{where}: {backend.label(doctype, found[0])} found by the {doctype} lookup.")
         return found[0]
 
     # Step 5: the company of the sender's contact, when the rule allows it.

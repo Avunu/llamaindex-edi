@@ -64,7 +64,8 @@ own translated message; the English text is for logs. The client raises `LlamaTr
    import them instead of their own copies.
 2. **Entity resolver** (0.2). `resolver.resolve_entities` and `resolver.match_keys`: the matching order (exact
    name, exact title, identifier fields, the doctype's own lookup, the sender's company, fuzzy title, auto-create),
-   the notes for review, and the keys the schema requests for matching. `resolver.ResolverBackend` extends `Backend`
+   the notes for review, and the keys the schema requests for matching. An exact identifier match, or the one record
+   the lookup finds, is trusted (0.4): noted, without review, so a clean draft can still be confirmed. `resolver.ResolverBackend` extends `Backend`
    with the record lookups each app already had under other names:
 
    | Operation | Frappe | Odoo |
