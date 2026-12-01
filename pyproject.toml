@@ -1,5 +1,5 @@
 # The framework-free core of Avunu's LlamaCloud document import (DESIGN.md). The Frappe app
-# Avunu/llamaindex_integration and the Odoo addon llamaindex_document_import in Avunu/edi-addons
+# Avunu/llamaindex_document_import and the Odoo addon llamaindex_document_import in Avunu/edi-addons
 # depend on it.
 # setuptools, because the Nix builds of both apps (uv2nix, through odoo-nix and frappe-nix) give a
 # package without a wheel setuptools and no other backend. 77 reads the license expression below.

@@ -8,7 +8,7 @@ Two apps share this package:
 
 | App | Framework | Repository |
 |---|---|---|
-| `llamaindex_integration` | Frappe 16 / ERPNext | [Avunu/llamaindex_integration](https://github.com/Avunu/llamaindex_integration) |
+| `llamaindex_document_import` | Frappe 16 / ERPNext | [Avunu/llamaindex_document_import](https://github.com/Avunu/llamaindex_document_import) |
 | `llamaindex_document_import` | Odoo 18 | [Avunu/edi-addons](https://github.com/Avunu/edi-addons) |
 
 Each app owns its models, views, mail intake, background jobs and transactions. This package owns what is the same in
