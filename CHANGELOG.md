@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Avunu/llamaindex-edi/compare/v0.3.0...v0.4.0) (2026-12-01)
+
+
+### Features
+
+* **resolver:** trust exact identifier and lookup matches ([9e895d9](https://github.com/Avunu/llamaindex-edi/commit/9e895d98cd881f27d7a41995020d1703b713b67e))
+
 ## [0.3.0](https://github.com/Avunu/llamaindex-edi/compare/v0.2.0...v0.3.0) (2026-12-01)
 
 
