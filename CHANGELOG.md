@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Avunu/llamaindex-edi/compare/v0.2.0...v0.3.0) (2026-12-01)
+
+
+### Features
+
+* **pipeline:** run the import stages through a PipelineBackend ([1176adf](https://github.com/Avunu/llamaindex-edi/commit/1176adf2d7afc10e442a4ccc5012d490ca4bb3cd))
+
 ## [0.2.0](https://github.com/Avunu/llamaindex-edi/compare/v0.1.1...v0.2.0) (2026-11-30)
 
 
