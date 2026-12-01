@@ -192,7 +192,9 @@ class TestMatchingOrder(unittest.TestCase):
         rule = _row("Supplier", identifier_fields="tax_id", field_map='{"vat": "tax_id"}')
         res = self._resolve({"supplier": "Acme Ltd", "vat": "T-2"}, rule)
         self.assertEqual(res.values["supplier"], "SUP-2")
-        self.assertIn("Supplier: Supplier SUP-2 matched by tax_id. Check it.", res.notes)
+        self.assertIn("Supplier: Supplier SUP-2 matched by tax_id.", res.notes)
+        # An exact identifier match is trusted: noted, not flagged.
+        self.assertFalse(res.needs_review)
 
     def test_identifiers_that_disagree_are_left_blank(self):
         rule = _row("Supplier", identifier_fields="tax_id, title")
@@ -209,7 +211,8 @@ class TestMatchingOrder(unittest.TestCase):
         self.backend.lookups[("Supplier", "ACME-CODE")] = ["SUP-1"]
         res = self._resolve({"supplier": "ACME-CODE"})
         self.assertEqual(res.values["supplier"], "SUP-1")
-        self.assertIn("Supplier: Supplier SUP-1 found by the Supplier lookup. Check it.", res.notes)
+        self.assertIn("Supplier: Supplier SUP-1 found by the Supplier lookup.", res.notes)
+        self.assertFalse(res.needs_review)
 
     def test_sender_is_used_only_when_the_rule_allows_it(self):
         self.backend.senders[("Supplier", "billing@acme.example")] = ["SUP-1"]
