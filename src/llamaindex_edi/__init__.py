@@ -3,5 +3,5 @@
 """The framework-free core of Avunu's LlamaCloud document import, shared by the Frappe app and the Odoo addon."""
 
 # x-release-please-start-version
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 # x-release-please-end

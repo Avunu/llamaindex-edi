@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/Avunu/llamaindex-edi/compare/v0.4.0...v0.4.1) (2026-12-01)
+
+
+### Documentation
+
+* name the Frappe app llamaindex_document_import ([24b296a](https://github.com/Avunu/llamaindex-edi/commit/24b296a5b2d296c595e8d6acf044b5392505fc6e))
+
 ## [0.4.0](https://github.com/Avunu/llamaindex-edi/compare/v0.3.0...v0.4.0) (2026-12-01)
 
 
