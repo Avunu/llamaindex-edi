@@ -2,7 +2,7 @@
 
 ## Why one package
 
-The Frappe app `llamaindex_integration` came first. The Odoo addon `llamaindex_document_import` was ported from it
+The Frappe app `llamaindex_document_import` (named `llamaindex_integration` until December 2026) came first. The Odoo addon `llamaindex_document_import` was ported from it
 function by function, keeping the Frappe names, so the two could be compared. Compared that way, 36% of the Frappe
 code was the same code in Odoo, and another 8% differed only by Odoo's `env` parameter. Most of the remaining
 difference is not in the rules but in how each framework reads and writes records. This package holds one copy of the
