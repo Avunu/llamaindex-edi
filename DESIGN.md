@@ -81,11 +81,28 @@ own translated message; the English text is for logs. The client raises `LlamaTr
    A rule's extra filter (`rule_filter`, an Odoo domain) and the active filter (`active_filter`, Frappe's
    `disabled` check) stay opaque: the backend makes them and gets them back. A few phrases are the backend's too:
    `sender_match`, `doctype_noun`, and `create_fills_title` for a framework whose title is not always required.
-3. **Pipeline.** The stage machine (classify, extract, resolve, create, confirm), the reuse of a stored LlamaCloud
-   job, the failure and retry rules, and the stale sweep. The backend gains the document store (read, checkpoint and
-   commit, status), the locks, the queue, the settings and the draft insert. This is the largest part, and the one
-   where the apps differ most: Frappe waits for a job inside an RQ worker, while the Odoo addon postpones its queue
-   job and runs it again.
+3. **Pipeline** (0.3). `pipeline.process` runs one stored document through its stages: classify against the rules,
+   extract the rule's fields, resolve the links, insert the draft and confirm it. It reuses a stored classification
+   or extraction, waits for a LlamaCloud job whose id is stored rather than starting another, takes the file lock
+   and then the doctype lock around the create stage, sends duplicates, totals mismatches and blank required values
+   to review, and retries a transient failure once. `pipeline.fail_stale_documents` is the sweep. The statuses are
+   the pipeline's (`queued` to `ignored`); each app stores them in its own words. `pipeline.PipelineBackend` is the
+   framework's part:
+
+   | Operation | Frappe | Odoo |
+   |---|---|---|
+   | the document, `set_status`, `commit`, `rollback` | Llama Document Log, `save` and `frappe.db.commit` | `llamaindex.document`, the job's own cursor |
+   | `detected_key`: what the classification names | `detected_doctype` | `rule_id.code`: one model can take several kinds of document |
+   | `wait` for a LlamaCloud job | block the RQ job (`wait_classify`) | read once, then postpone the queue job (`RetryableJobError`) |
+   | `lock` | a redis key that outlives the job | a PostgreSQL advisory lock, until the commit |
+   | `savepoint` | `llama_doc_creation`; review errors roll back the whole transaction | `cr.savepoint()` |
+   | `target_backend`: whose records are read and created | the site | the import user, in the document's company |
+   | `insert_draft`, `confirm` | `create_draft_document` and the File copy; no confirm | the same, then the rule's confirm method |
+   | `review_errors` | `MandatoryError`, duplicate, totals | `NotNullViolation`, duplicate, totals |
+   | `stale_documents`, `job_is_live` | `modified`, `is_job_enqueued` | `write_date`, `queue.job` |
+
+   The document's own fields (`retry_count`, the job ids, `raw_extracted_json`, `content_hash`, the notes and the
+   error) have the same names in both apps, so the pipeline sets them directly.
 
 Each phase is a minor release. The apps move to it one at a time, and their own tests stay the proof that nothing
 changed.
