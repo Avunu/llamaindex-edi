@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       # The hooks in .pre-commit-config.yaml: ruff, ruff-format and the file checks.
-      - uses: j178/prek-action@v3.1.1
+      - uses: j178/prek-action@v3.1.2
 
   test:
     name: Tests (Python ${{ matrix.python }})
