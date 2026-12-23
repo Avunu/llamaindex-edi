@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/Avunu/llamaindex-edi/compare/v0.4.1...v0.4.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **client:** give each upload an external id of its own ([#17](https://github.com/Avunu/llamaindex-edi/issues/17)) ([2579b34](https://github.com/Avunu/llamaindex-edi/commit/2579b34e78b4f534b10adfdfb07d9747794d1d11))
+
 ## [0.4.1](https://github.com/Avunu/llamaindex-edi/compare/v0.4.0...v0.4.1) (2026-12-20)
 
 
