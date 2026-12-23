@@ -13,6 +13,7 @@ file id and job ids can resume a job after a crash or a timeout instead of start
 
 import json
 import time
+import uuid
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -84,13 +85,15 @@ class _Sdk:
 def upload(api_key: str, file_path: str, *, external_file_id: str | None = None) -> str:
     """Upload one file and return its LlamaCloud file id (dfl-...).
 
-    external_file_id is stored with the file on LlamaCloud, to trace it back to the record it came from.
+    external_file_id is stored with the file on LlamaCloud, to trace it back to the record it came from. LlamaCloud
+    answers 400 to an id that a file it still holds has, and it holds a file for days, so a unique suffix is added
+    (":<hex>"). The same record can then be uploaded again, as a retry does.
     """
     _require_key(api_key)
     sdk = _load_sdk(api_key)
     kwargs: dict[str, Any] = {"file": Path(file_path), "purpose": UPLOAD_PURPOSE}
     if external_file_id:
-        kwargs["external_file_id"] = external_file_id
+        kwargs["external_file_id"] = f"{external_file_id}:{uuid.uuid4().hex}"
     with _translate_errors(sdk, "upload"):
         uploaded = sdk.client.files.create(**kwargs)
     return _job_id(uploaded, "upload")
