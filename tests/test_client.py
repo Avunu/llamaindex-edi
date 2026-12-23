@@ -123,8 +123,17 @@ class UploadTests(_SdkTestCase):
         self.assertEqual(got, FILE_ID)
         self.load_sdk.assert_called_once_with(API_KEY)
         self.client.files.create.assert_called_once_with(
-            file=Path(FILE_PATH), purpose="extract", external_file_id="site:FILE-1"
+            file=Path(FILE_PATH), purpose="extract", external_file_id=mock.ANY
         )
+        self.assertRegex(self.client.files.create.call_args.kwargs["external_file_id"], r"^site:FILE-1:[0-9a-f]{32}$")
+
+    def test_a_second_upload_of_the_same_record_has_another_external_id(self) -> None:
+        # LlamaCloud refuses the external id of a file it still holds.
+        for _ in range(2):
+            llama_client.upload(API_KEY, FILE_PATH, external_file_id="site:FILE-1")
+
+        first, second = (call.kwargs["external_file_id"] for call in self.client.files.create.call_args_list)
+        self.assertNotEqual(first, second)
 
     def test_external_id_is_optional(self) -> None:
         llama_client.upload(API_KEY, FILE_PATH)
