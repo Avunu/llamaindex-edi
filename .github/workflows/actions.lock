@@ -15,7 +15,7 @@ workflows:
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/dependabot-update-branches.yml': []
     '.github/workflows/release-please.yml':
-        - 'googleapis/release-please-action@v5.0.2'
+        - 'googleapis/release-please-action@v5.0.4'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -32,9 +32,9 @@ dependencies:
         commit: 'sha1-02af07ed1d11ad69a96ab75f08c9831a4e2c00da'
         owner_id: 36412122
         repo_id: 199063936
-    'googleapis/release-please-action@v5.0.2':
-        ref: 'v5.0.2'
-        commit: 'sha1-668c1de704f17c706ec89857d41bc761a4835d9a'
+    'googleapis/release-please-action@v5.0.4':
+        ref: 'v5.0.4'
+        commit: 'sha1-27f1e904f8f8f51ba798e71484ab92895a74d0dc'
         owner_id: 16785467
         repo_id: 262236530
     'j178/prek-action@v3.1.2':
